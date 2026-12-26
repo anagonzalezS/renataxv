@@ -1,0 +1,72 @@
+.fotos {
+  position: relative;
+  padding: clamp(48px, 7vw, 84px) 0 clamp(40px, 6vw, 70px);
+  overflow: hidden;
+  overflow: clip;
+  background: radial-gradient(ellipse 60% 55% at 28% 42%, #dfe5ee26, #0000), radial-gradient(ellipse 60% 55% at 74% 46%, #f0c87830, #0000), #0e0e10;
+}
+
+.tira {
+  --ancho: min(69vw, 410px);
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  perspective: 1100px;
+  padding-bottom: 10px;
+  overscroll-behavior-x: contain;
+}
+
+.tira::-webkit-scrollbar {
+  display: none;
+}
+
+.tira figure {
+  flex: none;
+  width: var(--ancho);
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.tira img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 780/1200;
+  transform-origin: 50% 43%;
+}
+
+.tira:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.marcas {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.marcas button {
+  width: 16px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.marcas button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff59;
+  transition: background 0.35s, transform 0.35s;
+}
+
+.marcas button[aria-current=true]::before {
+  background: var(--oro-luz);
+  transform: scale(1.4);
+}

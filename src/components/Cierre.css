@@ -1,0 +1,16 @@
+.salida {
+  background: var(--tinta);
+  color: #fff;
+  padding: 92px 20px 124px;
+}
+
+.salida .grande {
+  font-size: clamp(34px, 8vw, 64px);
+}
+
+.firma {
+  font-size: clamp(96px, 28vw, 170px);
+  line-height: 0.95;
+  padding: 0.32em 0.16em 0.1em 0.2em;
+  margin-top: 4px;
+}

@@ -1,0 +1,4 @@
+.sub {
+  font: italic 400 clamp(21px, 5.2vw, 30px)/1.2 "Bodoni Moda", Didot, serif;
+  margin-top: 12px;
+}

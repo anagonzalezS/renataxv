@@ -1,0 +1,45 @@
+.espejos {
+  position: relative;
+  z-index: 2;
+  height: 16px;
+  margin: -8px 0;
+  pointer-events: none;
+}
+
+.espejos::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0;
+  background: linear-gradient(#0e0e1000, #0e0e10b3 32%, #0e0e10 48% 52%, #0e0e10b3 68%, #0e0e1000);
+}
+
+.espejos canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000), linear-gradient(#0000, #000 38%, #000 62%, #0000);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #0000, #000 22%, #000 78%, #0000), linear-gradient(#0000, #000 38%, #000 62%, #0000);
+  mask-composite: intersect;
+}
+
+.espejos i {
+  position: absolute;
+  background: #fffbe9;
+  opacity: 0;
+  animation: destella 4.5s linear infinite;
+}
+
+@keyframes destella {
+  0%,
+  84%,
+  100% {
+    opacity: 0;
+  }
+
+  92% {
+    opacity: 0.45;
+  }
+}

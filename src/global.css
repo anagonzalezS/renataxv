@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --tinta: #17171a;
+  --plata: #c6c9cf;
+  --plata-luz: #f1f2f4;
+  --oro: #c4a56a;
+  --oro-luz: #eedfb8;
+  --luz: #f1f2f4;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--tinta);
+}
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--tinta);
+  font: 16px/1.65 Montserrat, system-ui, sans-serif;
+  overflow-x: clip;
+  text-align: center;
+}
+
+body.afuera {
+  overflow: hidden;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+.grande {
+  font-family: "Bodoni Moda", Didot, serif;
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(33px, 7vw, 56px);
+}
+
+.letra {
+  font-family: "Mrs Saint Delafield", "Snell Roundhand", cursive !important;
+  font-weight: 400;
+}
+
+.lejos,
+.lejos *,
+.lejos::before,
+.lejos::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes haz {
+  from {
+    transform: rotate(var(--a));
+  }
+
+  to {
+    transform: rotate(var(--b));
+  }
+}
+
+.bajada {
+  max-width: 31em;
+  margin: 18px auto 0;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 30px;
+  border: 1px solid var(--tinta);
+  border-radius: 0;
+  background: var(--tinta);
+  color: #fff;
+  font: 500 16px/1.2 Montserrat, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--tinta);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.metal {
+  background: linear-gradient(105deg, #a5a9b1, #fff 22%, #c6c9cf 42%, #eedfb8 58%, #c4a56a 78%, #fff3d2) 0 0/220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-position: 62% 0;
+  padding-inline: 0.06em;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

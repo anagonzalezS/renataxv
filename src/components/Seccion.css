@@ -1,0 +1,91 @@
+.seccion {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  color: #f1f2f4;
+  padding: clamp(92px, 12vw, 140px) max(24px, 5vw);
+  background: radial-gradient(ellipse 75% 190px at 50% 100%, color-mix(in srgb, var(--piso) 42%, #0000), #0000), linear-gradient(#0e0e10, #1b1b1f 55%, #111113);
+}
+
+.seccion > * {
+  position: relative;
+  z-index: 1;
+}
+
+.seccion::before,
+.seccion::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -60px;
+  width: 1100px;
+  height: 1000px;
+  pointer-events: none;
+  background: var(--rayo) 0 0/100% 100%;
+  transform-origin: 50% 0;
+  will-change: transform;
+  animation: haz 11s ease-in-out infinite alternate;
+}
+
+.calma::before,
+.calma::after {
+  display: none;
+}
+
+.calma {
+  background: radial-gradient(ellipse 70% 230px at 50% 100%, color-mix(in srgb, var(--piso) 40%, #0000), #0000), radial-gradient(ellipse 85% 55% at 50% 38%, color-mix(in srgb, var(--piso) 17%, #0000), #0000), #0f0f11;
+}
+
+.seccion.lejos::before,
+.seccion.lejos::after {
+  display: none;
+}
+
+.seccion::before {
+  left: calc(6% - 550px);
+  --a: -30deg;
+  --b: -6deg;
+}
+
+.seccion::after {
+  right: calc(6% - 550px);
+  --a: 30deg;
+  --b: 4deg;
+  animation-duration: 14s;
+}
+
+.plata {
+  --luz: #e6e9ee;
+  --rayo: url('/fotos/haz-plata.webp');
+  --piso: #8d95a3;
+  --metal: linear-gradient(100deg, #a9aeb7, #fff 32%, #c9cdd4 60%, #eef0f3);
+}
+
+.oro {
+  --luz: #eedfb8;
+  --rayo: url('/fotos/haz-oro.webp');
+  --piso: #b98a3c;
+  --metal: linear-gradient(100deg, #b8985e, #fbf0d2 32%, #cfb179 60%, #eedfb8);
+}
+
+.seccion h2,
+.seccion .grande {
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.04em 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.seccion .boton {
+  background: var(--metal);
+  border-color: transparent;
+  color: var(--tinta);
+}
+
+.seccion .boton.linea {
+  background: #17171a99;
+  border-color: var(--luz);
+  color: #fff;
+}

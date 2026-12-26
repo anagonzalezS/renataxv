@@ -1,0 +1,62 @@
+.sonido {
+  position: fixed;
+  z-index: 10;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #ffffffb0;
+  background: var(--tinta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sonido i {
+  width: 1.5px;
+  height: 20px;
+  background: var(--oro-luz);
+  transform: scaleY(0.18);
+}
+
+.sonido i:nth-child(even) {
+  background: var(--plata-luz);
+}
+
+.sonido[aria-pressed=true] i {
+  animation: nivel 0.484s ease-in-out infinite alternate;
+}
+
+.sonido i:nth-child(2) {
+  animation-delay: -0.6s !important;
+}
+
+.sonido i:nth-child(3) {
+  animation-delay: -0.27s !important;
+}
+
+.sonido i:nth-child(4) {
+  animation-delay: -0.84s !important;
+}
+
+@keyframes nivel {
+  0% {
+    transform: scaleY(0.2);
+  }
+
+  45% {
+    transform: scaleY(0.8);
+  }
+
+  65% {
+    transform: scaleY(0.4);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}

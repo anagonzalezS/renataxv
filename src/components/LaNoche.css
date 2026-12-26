@@ -1,0 +1,56 @@
+.datos {
+  display: grid;
+  gap: 46px;
+  margin-top: 52px;
+}
+
+.datos .grande {
+  font-size: clamp(26px, 6.3vw, 40px);
+}
+
+.datos .grande+p {
+  margin-top: 8px;
+}
+
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 440px;
+  margin: 44px auto 0;
+}
+
+.par .boton {
+  padding-inline: 8px;
+}
+
+.noche {
+  list-style: none;
+  padding: 0;
+  margin: 68px auto 0;
+  max-width: 540px;
+}
+
+.noche li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: baseline;
+  padding: 13px 0;
+  text-align: left;
+  position: relative;
+}
+
+.noche li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--luz);
+}
+
+.noche li span:first-child {
+  text-align: right;
+  font-size: 26px;
+}

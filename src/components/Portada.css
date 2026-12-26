@@ -1,0 +1,160 @@
+.pista {
+  position: relative;
+  height: 100svh;
+  min-height: 580px;
+  color: #fff;
+  background: var(--tinta);
+  overflow: hidden;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 16px clamp(78px, 9vh, 92px);
+}
+
+.pista img {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  width: min(100%, 92vh);
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 5%;
+  transform-origin: 35% 22%;
+  animation: acercar 16s ease-in-out infinite alternate;
+}
+
+@media(min-aspect-ratio: 1/1) {
+  .pista::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    margin-inline: auto;
+    width: calc(92vh + 60px);
+    background: linear-gradient(90deg, var(--tinta) 30px, #17171a00 14%, #17171a00 88%, var(--tinta) calc(100% - 30px));
+  }
+}
+
+.puerta ~ main .pista img {
+  animation: none;
+}
+
+.puerta ~ main .pista > :not(img),
+.puerta ~ main .sonido {
+  opacity: 0;
+  transition: opacity 1.4s 1.3s;
+}
+
+.puerta.abierta ~ main .pista > :not(img),
+.puerta.abierta ~ main .sonido {
+  opacity: 1;
+}
+
+@keyframes acercar {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.pista::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#17171a99, #17171a00 20%, #17171a00 46%, #17171ac7 76%, #17171a);
+}
+
+.pista > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.pista {
+  isolation: isolate;
+}
+
+.pista > img {
+  z-index: -1;
+}
+
+.pista .ambiente {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.ambiente i {
+  position: absolute;
+}
+
+.ambiente .giro {
+  left: var(--bola-x, 80%);
+  top: var(--bola-y, 11%);
+  width: 1900px;
+  height: 1900px;
+  margin: -950px;
+  background: url('/fotos/reflejos.webp') 0 0/100% 100%;
+  opacity: 0.5;
+  will-change: transform;
+  animation: girar 110s linear infinite;
+}
+
+.ambiente .bruma {
+  inset: 22% -20% 0;
+  background: radial-gradient(ellipse 46% 40% at 30% 48%, #dfe5ee2b, #0000), radial-gradient(ellipse 46% 40% at 72% 50%, #f0c87830, #0000);
+}
+
+.ambiente .foco {
+  top: -90px;
+  width: 1150px;
+  height: 1150px;
+  opacity: 0.95;
+  will-change: transform;
+  transform-origin: 50% 0;
+  animation: haz 9s ease-in-out infinite alternate;
+}
+
+.ambiente .foco.p {
+  left: calc(3% - 575px);
+  background: url('/fotos/haz-plata.webp') 0 0/100% 100%;
+  --a: -7deg;
+  --b: 5deg;
+}
+
+.ambiente .foco.o {
+  right: calc(1% - 575px);
+  background: url('/fotos/haz-oro.webp') 0 0/100% 100%;
+  --a: 20deg;
+  --b: 8deg;
+  animation-duration: 12s;
+}
+
+@media(min-aspect-ratio: 1/1) {
+  .ambiente .foco.p {
+    left: calc(24% - 575px);
+  }
+
+  .ambiente .foco.o {
+    right: calc(24% - 575px);
+  }
+}
+
+.pista h1 {
+  font-size: clamp(106px, min(33.5vw, 28vh), 230px);
+  line-height: 0.86;
+  padding: 0.34em 0.16em 0.12em 0.2em;
+  margin: -0.1em 0 -0.12em;
+}
+
+.pista .quince {
+  font-size: clamp(25px, 6vw, 38px);
+}
+
+.pista .fecha {
+  font-size: clamp(17px, 4.2vw, 21px);
+  margin-top: 18px;
+}

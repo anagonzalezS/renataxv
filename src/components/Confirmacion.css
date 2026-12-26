@@ -1,0 +1,96 @@
+.pulsera .tela {
+  fill: #d9bd84;
+}
+
+.pulsera .reflejo {
+  fill: url(#reflejo);
+}
+
+.formulario {
+  max-width: 440px;
+  margin: 40px auto 0;
+  text-align: left;
+  display: grid;
+  gap: 24px;
+}
+
+.formulario label {
+  display: grid;
+  gap: 2px;
+  font-weight: 500;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--luz);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: 400 18px Montserrat, system-ui, sans-serif;
+}
+
+.formulario textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.formulario input::placeholder {
+  color: #b4b8bf;
+}
+
+.formulario option {
+  background: #1b1b1f;
+  color: #fff;
+}
+
+.formulario .boton {
+  justify-self: center;
+  min-width: 190px;
+  margin-top: 10px;
+}
+
+.lista-ok {
+  margin-top: 44px;
+}
+
+.pulsera {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto 30px;
+  overflow: visible;
+}
+
+.pulsera .tela {
+  stroke: var(--tinta);
+  stroke-width: 1;
+}
+
+.pulsera .reflejo {
+  animation: pasarp 5s ease-in-out infinite;
+}
+
+@keyframes pasarp {
+  0% {
+    transform: translateX(-120px);
+  }
+
+  70%,
+  100% {
+    transform: translateX(540px);
+  }
+}
+
+.pulsera text {
+  font-family: "Bodoni Moda", Didot, serif;
+  font-size: 29px;
+  fill: #17171a;
+}
+
+.lista-ok .grande {
+  font-size: clamp(26px, 6vw, 40px);
+}
